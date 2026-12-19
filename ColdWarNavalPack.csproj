@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>ColdWarNavalPack</AssemblyName>
+    <Version>1.0.0</Version>
+    <LangVersion>7.2</LangVersion>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <Deterministic>true</Deterministic>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <GameDir Condition="'$(GameDir)' == ''">$(NUCLEAR_OPTION_DIR)</GameDir>
+    <Managed Condition="Exists('$(GameDir)/NuclearOption_Data/Managed/Assembly-CSharp.dll')">$(GameDir)/NuclearOption_Data/Managed</Managed>
+    <Managed Condition="'$(Managed)' == ''">$(GameDir)/Nuclear Option_Data/Managed</Managed>
+    <Core>$(GameDir)/BepInEx/core</Core>
+  </PropertyGroup>
+  <ItemDefinitionGroup><Reference><Private>false</Private></Reference></ItemDefinitionGroup>
+  <ItemGroup>
+    <Compile Include="src/*.cs" />
+    <EmbeddedResource Include="assets/*"><LogicalName>%(Filename)%(Extension)</LogicalName></EmbeddedResource>
+    <Reference Include="mscorlib"><HintPath>$(Managed)/mscorlib.dll</HintPath></Reference>
+    <Reference Include="System"><HintPath>$(Managed)/System.dll</HintPath></Reference>
+    <Reference Include="System.Core"><HintPath>$(Managed)/System.Core.dll</HintPath></Reference>
+    <Reference Include="netstandard" Condition="Exists('$(Managed)/netstandard.dll')"><HintPath>$(Managed)/netstandard.dll</HintPath></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(Managed)/Assembly-CSharp.dll</HintPath></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(Managed)/UnityEngine.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Managed)/UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(Managed)/UnityEngine.PhysicsModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(Managed)/UnityEngine.ImageConversionModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(Managed)/UnityEngine.AudioModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(Managed)/UnityEngine.ParticleSystemModule.dll</HintPath></Reference>
+    <Reference Include="Mirage"><HintPath>$(Managed)/Mirage.dll</HintPath></Reference>
+    <Reference Include="BepInEx"><HintPath>$(Core)/BepInEx.dll</HintPath></Reference>
+    <Reference Include="0Harmony"><HintPath>$(Core)/0Harmony.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>
